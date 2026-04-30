@@ -1,0 +1,47 @@
+system:
+  name: "SignalEngine"
+  version: "1.0.0"
+  log_level: "INFO"
+  log_file: "logs/engine.log"
+
+data:
+  source: "yahoo"          # yahoo | alpaca | csv
+  symbols: ["AAPL", "MSFT", "TSLA"]
+  interval: "1d"           # 1d | 1h | 15m
+  lookback_days: 365
+  csv_path: "data/"        # used if source = csv
+
+strategy:
+  name: "dual_ma_crossover"
+  params:
+    fast_period: 20
+    slow_period: 50
+    rsi_period: 14
+    rsi_overbought: 70
+    rsi_oversold: 30
+    signal_threshold: 0.0  # min signal strength to trade
+
+execution:
+  slippage_bps: 5          # basis points slippage
+  commission_per_trade: 1.0
+  max_position_pct: 0.25   # max 25% of portfolio per symbol
+  order_type: "market"     # market | limit
+
+portfolio:
+  initial_capital: 100000.0
+  currency: "USD"
+  max_drawdown_pct: 0.20   # halt if drawdown exceeds 20%
+  risk_per_trade_pct: 0.02 # risk 2% of portfolio per trade
+
+simulation:
+  mode: "backtest"         # backtest | paper | live
+  stream_delay_ms: 100     # delay between ticks in streaming sim
+
+multi_user:
+  enabled: true
+  max_users: 50
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: false
